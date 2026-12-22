@@ -46,7 +46,9 @@ section{padding:80px 0 0}
 .paso .n{width:32px;height:32px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
 .paso p{font-size:16px;color:var(--tx2)}.paso img{border-radius:16px;border:1px solid var(--linea);margin-top:auto}
 .errores{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
-.err{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px}.err b{display:block;font:700 28px/1 var(--disp);color:var(--rojo);margin-bottom:8px}.err p{margin:0;font-size:16px}
+.err{background:#fff;border:1px solid var(--linea);border-left:6px solid var(--rojo);border-radius:14px;padding:20px;font-size:17px;line-height:1.45}.err .cifra{display:block;font:700 30px/1.1 var(--disp);color:var(--rojo);margin-bottom:6px}.err h3{font-size:20px;margin:0 0 6px}.err p{margin:0;font-size:17px;color:#2b2b30}.err .fix{margin-top:10px;padding-top:10px;border-top:1px dashed var(--linea);color:#0a6b4f;font-weight:600;font-size:16px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.vs div{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:16px;font-size:16px}.vs b{display:block;font-size:18px;margin-bottom:4px}.link{display:inline-block;margin-top:4px;font-weight:600;color:#0a6b4f}
+@media (max-width:860px){.vs{grid-template-columns:1fr}}
 table.ref{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px;background:#fff;border-radius:16px;overflow:hidden}
 table.ref th,table.ref td{padding:11px 12px;border-bottom:1px solid var(--linea);text-align:left}table.ref .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}table.ref th{font-size:13px;color:var(--tx2);font-weight:600}
 .niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;align-items:stretch}
@@ -68,16 +70,20 @@ footer{border-top:1px solid var(--linea);padding:22px 0 100px;font-size:13px;col
 .barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;z-index:9}.barra .btn{width:100%}
 @media (max-width:860px){section{padding-top:56px}.hero .g,.pasos,.niveles,.dos{grid-template-columns:minmax(0,1fr)}.ctas .btn{width:100%}.tel{width:260px}.barra{display:block}.nivel.dest{order:-1;margin-top:10px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.n3{display:flex;gap:6px}.n3 a{font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;padding:9px 11px;border-radius:999px;background:#fff;color:#1d1d1f;border:1px solid #d6dbe3;white-space:nowrap}.n3 a.w{background:#128c4a;color:#fff;border-color:#128c4a}
+.idn{display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit;font-weight:700}.idn svg{flex:none}
+.cara{position:fixed;right:14px;bottom:20px;z-index:20;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d6dbe3;border-radius:999px;padding:4px 12px 4px 4px;box-shadow:0 10px 24px -10px #0006;text-decoration:none;color:#1d1d1f;font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif}
+@media(max-width:860px){.cara{bottom:84px}}@media(max-width:420px){.idn span{display:none}.cara{padding:4px;font-size:0;gap:0}}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="in"><a class="logo" href="#"><i aria-hidden="true"></i>Cotizador para Oficios</a><a class="mini" href="app.html">Probar gratis</a></div></nav>
+<nav class="nav"><div class="in"><a class="logo idn" href="#" aria-label="Cotizador para Oficios"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><circle cx="24" cy="28" r="15" fill="#ffd3a1"/><circle cx="19" cy="27" r="2" fill="#2b2b2b"/><circle cx="29" cy="27" r="2" fill="#2b2b2b"/><path d="M18 33q6 5 12 0" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 21a15 13 0 0 1 30 0z" fill="#f2b705"/><rect x="7" y="20" width="34" height="4" rx="2" fill="#d99c00"/><rect x="22" y="9" width="4" height="11" rx="2" fill="#d99c00"/></svg><span>Cotizador para Oficios</span></a><div class="n3"><a href="app.html">Probar</a><a href="#precio">Precios</a><a class="w" href="https://wa.me/524181583827?text=DUDA%20COTIZADOR.%20Hola%2C%20tengo%20una%20duda%20del%20Cotizador." target="_blank" rel="noopener">WhatsApp</a></div></div></nav>
 <main>
 <header class="hero wrap"><div class="g"><div>
-  <p class="eyebrow">Para pintores, albañiles, plomeros, electricistas y todo el que cotiza por WhatsApp</p>
+  <p class="eyebrow">Para cerrar trabajos · pintores, albañiles, plomeros, electricistas y todo el que cotiza por WhatsApp</p>
   <h1>Cotiza en 2 minutos. Y sabe a quién escribirle para cerrar.</h1>
   <p class="lead">Haz la cotización en tu celular con anticipo, IVA y vigencia. Mándala por WhatsApp. El plan Pro te dice quién no ha contestado y te deja el mensaje listo.</p>
-  <div class="ctas"><a class="btn prim" href="app.html">Hacer una cotización gratis</a><a class="btn sec" href="#precio">Ver el plan Pro · $390 al año</a></div>
+  <div class="ctas"><a class="btn prim" href="app.html">Hacer una cotización gratis</a></div><a class="link" href="#precio">o mira el plan Pro: $390 al año</a>
   <p class="chico">Sin instalar nada. Sin tarjeta para probar. Tus datos se quedan en tu celular.</p>
   <div class="resultado" aria-label="Ejemplo de lo que ves en la app">
     <div><b>$19,300</b><span>en cotizaciones esperando respuesta</span></div>
@@ -93,17 +99,19 @@ footer{border-top:1px solid var(--linea);padding:22px 0 100px;font-size:13px;col
   <div class="paso"><div class="n">1</div><h3>Escribe los trabajos</h3><p>Cliente, trabajos, cantidad y precio. Pones el anticipo, la vigencia y si lleva IVA.</p><img src="paso-1-cotiza.jpg" width="540" height="947" loading="lazy" alt="Formulario del Cotizador con cliente, dos trabajos, anticipo de 50% y IVA"></div>
   <div class="paso"><div class="n">2</div><h3>Mándala por WhatsApp</h3><p>Sale con tu nombre, folio, total, anticipo y lo que queda al terminar. También en PDF.</p><img src="paso-2-envia.jpg" width="540" height="947" loading="lazy" alt="Cotización lista: total $6,786, anticipo $3,393 y botón Enviar por WhatsApp"></div>
   <div class="paso"><div class="n">3</div><h3>Escribe a quien no contestó</h3><p>A los 3 días sin respuesta te avisa. Un toque abre tu WhatsApp con el mensaje listo; tú decides si lo mandas.</p><img src="paso-3-seguimiento.jpg" width="540" height="947" loading="lazy" alt="Lista de a quién escribirle hoy, con botones para preguntar por WhatsApp y recordar el pago"></div>
-</div></section>
+</div>
+<div class="ctas"><a class="btn prim" href="app.html">Probar con mi próxima cotización</a></div></section>
 
 <section class="wrap" aria-labelledby="err"><h2 id="err">6 errores que salen caros al cotizar</h2><p class="lead">Cuentas de ejemplo. La app te ayuda a no cometer ninguno.</p>
 <div class="errores">
-  <div class="err"><b>el trabajo</b><p>Mandar la cotización y no volver a escribir. Otro sí le escribió.</p></div>
-  <div class="err"><b>−$2,000</b><p>Comprar material sin anticipo y que el cliente cancele.</p></div>
-  <div class="err"><b>−$1,050</b><p>Cotizar de memoria y olvidar el resane: 3 × $350.</p></div>
-  <div class="err"><b>−$936</b><p>Olvidar el IVA en un trabajo de $5,850 cuando piden factura.</p></div>
-  <div class="err"><b>−$304.80</b><p>Cobrar 3 días de albañil a $300 cuando el mínimo de 2027 es $401.60 al día.</p></div>
-  <div class="err"><b>−$200</b><p>Cotizar sin vigencia y que el material de $4,000 suba 5% en enero.</p></div>
-</div></section>
+  <div class="err"><span class="cifra">Pierdes el trabajo</span><h3>No volver a escribir</h3><p>Mandas la cotización y te quedas esperando. Otro sí le escribió y se quedó con la obra.</p><p class="fix">La app te avisa a los 3 días y te deja el mensaje listo.</p></div>
+  <div class="err"><span class="cifra">−$2,000</span><h3>Material sin anticipo</h3><p>Compras el material, el cliente cancela y te quedas con él.</p><p class="fix">Cada cotización lleva su anticipo marcado.</p></div>
+  <div class="err"><span class="cifra">−$1,050</span><h3>Cotizar de memoria</h3><p>Se te olvida el resane: 3 × $350 que pagas tú.</p><p class="fix">Escribes cada trabajo con cantidad y precio.</p></div>
+  <div class="err"><span class="cifra">−$936</span><h3>Olvidar el IVA</h3><p>Un trabajo de $5,850 y al final piden factura.</p><p class="fix">Un botón suma el 16 % antes de mandarla.</p></div>
+  <div class="err"><span class="cifra">−$304.80</span><h3>Cobrar abajo del mínimo</h3><p>3 días de albañil a $300, cuando el mínimo de 2027 es $401.60 al día.</p><p class="fix">El bono Pro trae la mano de obra mínima por oficio.</p></div>
+  <div class="err"><span class="cifra">−$200</span><h3>Cotizar sin vigencia</h3><p>El material de $4,000 sube 5 % en enero y lo pagas tú.</p><p class="fix">Cada cotización dice hasta cuándo vale.</p></div>
+</div>
+<div class="ctas"><a class="btn prim" href="#precio">Evítalos con el plan Pro · $390 al año</a></div></section>
 
 <section class="wrap" aria-labelledby="ref"><h2 id="ref">Mano de obra: el piso para 2027</h2><p class="lead">Salario mínimo por día de un oficial. Tu precio por día debería quedar arriba, porque tú pones herramienta, traslado y riesgo.</p>
 <table class="ref"><tr><th>Oficio</th><th class="n">2026</th><th class="n">Desde 1-ene-2027</th></tr>
@@ -122,6 +130,7 @@ footer{border-top:1px solid var(--linea);padding:22px 0 100px;font-size:13px;col
 </div>
 <p class="chico" style="margin-top:12px">El Paquete PRO trae tres cosas: plan Pro ($390) + <a href="https://tonatiuhcavazosgallegos-origen.github.io/costos-claros/" target="_blank" rel="noopener">Costos Claros</a> ($197) + Cobra Sin Pena ($97) = $684. Lo pagas en $590.</p>
 <p id="cerrada" class="chico" hidden>La venta está cerrada por ahora. Mientras, úsalo gratis.</p>
+<div class="vs"><div><b>Cotizador para Oficios cierra trabajos</b>Cotización en 2 minutos por WhatsApp y a quién escribirle para que te digan que sí.</div><div><b>Costos Claros controla tu negocio</b>Cuánto te cuesta cada trabajo, cuánto cobrar y si el mes dejó ganancia. Viene en el Paquete PRO.</div></div>
 </section>
 
 <section class="wrap"><div class="dos">
@@ -138,7 +147,7 @@ footer{border-top:1px solid var(--linea);padding:22px 0 100px;font-size:13px;col
 </div></section>
 
 <section class="cierre wrap"><h2>Tu próxima cotización, en dos minutos.</h2><p class="lead">Pruébalo gratis hoy. Si te cierra un trabajo, el Pro ya se pagó.</p>
-<div class="ctas" style="justify-content:center"><a class="btn prim" href="app.html">Empezar gratis</a><a class="btn wa comprar" data-k="pro" href="#">Quiero el Pro · $390</a></div></section>
+<div class="ctas" style="justify-content:center"><a class="btn wa comprar" data-k="pro" href="#">Quiero el Pro por WhatsApp · $390</a></div><p class="chico" style="text-align:center">¿Primero quieres probar? <a href="app.html">Haz una cotización gratis</a>.</p></section>
 </main>
 <footer><div class="wrap"><span>Cotizador para Oficios · WhatsApp 418 158 3827</span><span><a href="privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos</a></span></div></footer>
 <div class="barra"><a class="btn wa comprar" data-k="pro" href="#">Quiero el Pro por WhatsApp · $390</a></div>
@@ -153,5 +162,6 @@ document.querySelectorAll('.comprar').forEach(a=>{const k=a.dataset.k,mp=k==='pr
 if(!abierta){$('cerrada').hidden=false;document.querySelector('.barra').hidden=true}
 $('dev').textContent=C.devolucion;
 </script>
+<a class="cara" href="https://wa.me/524181583827?text=DUDA%20COTIZADOR.%20Hola%2C%20tengo%20una%20duda%20del%20Cotizador." target="_blank" rel="noopener" aria-label="Pregunta por WhatsApp"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><circle cx="24" cy="28" r="15" fill="#ffd3a1"/><circle cx="19" cy="27" r="2" fill="#2b2b2b"/><circle cx="29" cy="27" r="2" fill="#2b2b2b"/><path d="M18 33q6 5 12 0" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M9 21a15 13 0 0 1 30 0z" fill="#f2b705"/><rect x="7" y="20" width="34" height="4" rx="2" fill="#d99c00"/><rect x="22" y="9" width="4" height="11" rx="2" fill="#d99c00"/></svg>¿Dudas?</a>
 </body>
 </html>
