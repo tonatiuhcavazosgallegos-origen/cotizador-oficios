@@ -1,0 +1,111 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f5f7"><title>Cotizador para oficios</title>
+<style>
+:root{--tx:#1d1d1f;--tx2:#6e6e73;--fondo:#f5f5f7;--blanco:#fff;--linea:#e3e3e8;--l2:#d2d2d7;--ac:#0a6b4f;--ac2:#0d8a66;--suave:#e8f4ef;--rojo:#c4281c;--ambar:#b25e00;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tx);font:16px/1.45 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:#f5f5f7cc;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #0000000f;padding:10px max(20px,calc((100% - 1200px)/2 + 20px));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font:700 21px/1.1 var(--disp);letter-spacing:-.025em;margin:0;flex:1;display:flex;align-items:center;gap:9px;min-width:180px}
+h1:before{content:"";width:26px;height:26px;border-radius:8px;flex:none;background:linear-gradient(160deg,var(--ac2),var(--ac)) center/100% no-repeat}
+h2{font:700 22px/1.2 var(--disp);letter-spacing:-.025em;margin:0 0 14px}
+button{font:500 15px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;border:0;background:#e8e8ed;color:var(--tx);border-radius:999px;padding:11px 18px;min-height:44px;transition:background .15s,transform .08s}
+button:hover{background:#dcdce1}button:active{transform:scale(.97)}
+.k{background:var(--tx);color:#fff}.k:hover{background:#333336}
+.w{background:var(--ac);color:#fff}.w:hover{background:#085a42}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1200px;margin:auto;padding:20px}
+section{min-width:0}
+#form,#lista{background:var(--blanco);border-radius:22px;padding:24px;box-shadow:0 1px 2px #0000000a}
+label{display:block;font-size:13px;font-weight:500;color:var(--tx2);margin-bottom:12px}
+input,textarea,select{display:block;width:100%;font:16px/1.3 var(--sans);letter-spacing:-.011em;color:var(--tx);padding:11px 13px;margin-top:6px;border:1px solid var(--l2);border-radius:12px;background:#fff;min-height:44px;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--ac2);box-shadow:0 0 0 4px #0d8a6626}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6e73' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") right 12px center no-repeat;padding-right:34px}
+input[type=file]{padding:9px 10px;font-size:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 44px;gap:8px;margin-bottom:8px}
+.fila input{margin-top:0}.fila button{padding:0;font-size:20px;color:var(--tx2);background:transparent}.fila button:hover{background:#f0f0f3;color:var(--rojo)}
+#mas{background:var(--suave);color:var(--ac);font-weight:600}#mas:hover{background:#d8ede4}
+.chk{display:flex;gap:10px;align-items:center;color:var(--tx);font-size:15px;font-weight:400}
+.chk input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--ac)}
+details{margin:-4px 0 22px;background:var(--fondo);border-radius:16px;padding:4px 16px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--tx2);border-bottom:2px solid var(--tx2);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details[open] summary:after{transform:rotate(-135deg)}
+#hoja{background:#fff;padding:32px;border-radius:22px;box-shadow:0 1px 2px #0000000a,0 18px 40px -22px #00000040;overflow-wrap:anywhere;position:relative}
+#hoja:before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.cab{display:flex;justify-content:space-between;gap:16px;margin-bottom:22px}.cab img{max-width:130px;max-height:70px;display:block;margin-bottom:8px}.cab b{font-size:17px}.der{text-align:right;color:var(--tx2);font-size:14px}.der b{color:var(--tx)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+td,th{padding:10px 4px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}td:last-child,th:last-child,td:nth-child(2),th:nth-child(2){text-align:right}
+.tot{margin:16px 0 0 auto;width:min(290px,100%);font-variant-numeric:tabular-nums}.tot div{display:flex;justify-content:space-between;padding:4px 0;color:var(--tx2)}.tot .g{font:700 26px/1.2 var(--disp);letter-spacing:-.03em;color:var(--tx);border-top:1px solid var(--linea);margin-top:6px;padding-top:10px}
+.pie{font-size:13px;color:var(--tx2);margin-top:22px;white-space:pre-line}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.acc button{flex:1 1 180px}
+#av{color:var(--rojo);min-height:22px;margin:12px 0 0;white-space:pre-line;font-size:14px}
+#lista,#seg{grid-column:1/-1}
+#seg{background:linear-gradient(170deg,#0d8a66,#0a5a43);color:#fff;padding:26px;border-radius:26px;box-shadow:0 20px 40px -26px #0a3b2c99}
+#seg h2{color:#fff}
+.num{display:flex;gap:40px;flex-wrap:wrap;margin:0 0 10px;color:#ffffffc0;font-size:14px}.num b{display:block;font:700 36px/1.05 var(--disp);letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums}
+.toca{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#ffffff14;border-radius:16px;padding:10px 10px 10px 16px;margin-top:8px}
+.toca span{flex:1 1 220px;font-weight:500}
+#seg .w{background:#fff;color:var(--ac);font-weight:600}#seg .w:hover{background:#eaf5f0}
+#seg .vac{color:#ffffffc0}
+#pro{background:#ffffff1f;border-radius:16px;padding:16px;margin-top:14px}
+#pro label{color:#ffffffd0}#pro .dos{align-items:end}#pro .k{background:#fff;color:var(--tx)}
+#compra{display:inline-block;margin-top:12px;background:#fff;color:var(--ac);padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none}
+.vac{color:var(--tx2)}
+.reg{display:grid;grid-template-columns:90px minmax(0,1fr) 120px 140px 120px auto auto;gap:10px;align-items:center;border-top:1px solid var(--linea);padding:10px 0;font-variant-numeric:tabular-nums}
+.reg:first-child{border-top:0}.reg input,.reg select{margin-top:0}
+:focus-visible{outline:3px solid #0071e3;outline-offset:2px}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);padding:12px;gap:14px}.reg{grid-template-columns:1fr 1fr}#hoja{padding:22px}#form,#lista{padding:18px}#seg{padding:20px}header{padding:10px 12px}header button{padding:10px 14px;font-size:14px}h1{font-size:18px}.num{gap:22px}.num b{font-size:25px}}
+@media print{header,#form,.acc,#lista,#seg,#av{display:none!important}body,main{background:#fff;display:block;padding:0}#hoja{box-shadow:none;border-radius:0}}
+</style></head><body>
+<header><h1>Cotizador para oficios</h1><button id="nueva" class="k">Nueva cotización</button><button id="resp">Guardar copia</button><button id="rest">Abrir copia</button><input type="file" id="arch" accept="application/json" hidden></header>
+<main><section id="seg"><h2>A quién escribirle hoy</h2><div id="segc"></div><div id="pro" hidden><p id="prot" style="margin-top:0"></p><div class="dos"><label>Código de acceso<input id="cod" autocomplete="off"></label><button id="act" class="k">Activar</button></div><a id="compra" hidden>Comprar acceso</a></div></section><section id="form">
+<details id="neg"><summary>Datos de mi negocio</summary><label>Nombre<input data-n="nombre"></label><div class="dos"><label>Teléfono<input data-n="telefono" inputmode="tel"></label><label>Logo<input type="file" id="logo" accept="image/*"></label></div><label>Condiciones que siempre pongo<textarea data-n="condiciones" rows="2"></textarea></label></details>
+<h2>Cliente</h2><div class="dos"><label>Nombre<input data-c="cliente"></label><label>WhatsApp, 10 dígitos<input data-c="telefono" inputmode="tel"></label></div>
+<h2>Trabajos</h2><div id="con"></div><button id="mas">Agregar trabajo</button>
+<div class="dos" style="margin-top:16px"><label>Anticipo, %<input data-c="anticipo" type="number" min="0" max="100"></label><label>Válida por, días<input data-c="vigencia" type="number" min="1"></label></div>
+<label class="chk"><input type="checkbox" data-c="iva">Sumar IVA de 16 %</label><label>Notas<textarea data-c="notas" rows="2"></textarea></label></section>
+<section><div id="hoja"></div><p id="av" role="alert"></p><div class="acc"><button id="wa" class="w">Enviar por WhatsApp</button><button id="pdf">Guardar PDF o imprimir</button></div></section>
+<section id="lista"><h2>Mis cotizaciones</h2><div id="regs"></div></section></main>
+<script src="calculo.js"></script><script src="config.js"></script><script src="llave-publica.js"></script><script src="acceso.js"></script><script>
+const $=x=>document.getElementById(x),K='cotizador-v1',hoy=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const ce=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let B={negocio:{},lista:[],sig:1};try{const g=JSON.parse(localStorage.getItem(K));if(g&&Array.isArray(g.lista))B=g}catch(e){}
+B.usados=B.usados||0;let acceso=null;const GRATIS=5;
+const guarda=()=>{try{localStorage.setItem(K,JSON.stringify(B));return true}catch(e){$('av').textContent='No se pudo guardar en este equipo. El logo puede ser muy grande.';return false}};
+const crea=()=>({numero:B.sig,fecha:hoy(),cliente:'',telefono:'',anticipo:50,vigencia:15,iva:false,notas:'',estado:'Borrador',conceptos:[{descripcion:'',cantidad:1,precio:''}]});
+let c=crea();
+function registra(){if(COT.errores(c).length)return;const i=B.lista.findIndex(x=>x.numero===c.numero);if(i<0){B.lista.unshift(c);B.sig=c.numero+1}else B.lista[i]=c;guarda();lista()}
+function cambio(){hoja();registra()}
+function hoja(){const t=COT.totales(c),h=$('hoja'),n=B.negocio;h.replaceChildren();const cab=ce('div','cab'),a=ce('div'),b=ce('div','der');
+ if(n.logo){const i=ce('img');i.src=n.logo;i.alt='Logo';a.append(i)}a.append(ce('b','',n.nombre||'Tu negocio'),ce('div','',n.telefono||''));b.append(ce('b','',COT.folio(c.numero)),ce('div','',c.fecha),ce('div','','Válida hasta '+COT.vence(c.fecha,c.vigencia)));cab.append(a,b);h.append(cab,ce('p','','Cotización para '+(c.cliente||'tu cliente')));
+ const tb=ce('table'),r=(x,k)=>{const f=ce('tr');x.forEach(y=>f.append(ce(k,'',y)));tb.append(f)};r(['Trabajo','Cant.','Importe'],'th');t.conceptos.forEach(x=>r([x.descripcion||'Trabajo',COT.num(x.cantidad),COT.pesos(x.importe)],'td'));h.append(tb);
+ const to=ce('div','tot'),l=(x,y,k)=>{const d=ce('div',k||'');d.append(ce('span','',x),ce('span','',COT.pesos(y)));to.append(d)};if(c.iva){l('Subtotal',t.subtotal);l('IVA',t.iva)}l('Total',t.total,'g');if(t.anticipo){l('Anticipo',t.anticipo);l('Al terminar',t.resto)}h.append(to);
+ const p=[c.notas,n.condiciones,'Esta cotización no es una factura.'].filter(Boolean).join('\n');h.append(ce('div','pie',p))}
+function filas(){$('con').replaceChildren(...c.conceptos.map((x,i)=>{const f=ce('div','fila');[['descripcion','Trabajo'],['cantidad','Cant.'],['precio','Precio']].forEach(([k,p])=>{const n=ce('input');n.value=x[k];n.placeholder=p;n.setAttribute('aria-label',p+' '+(i+1));if(k!=='descripcion')n.inputMode='decimal';n.oninput=()=>{x[k]=n.value;cambio()};f.append(n)});const b=ce('button','','×');b.setAttribute('aria-label','Quitar trabajo '+(i+1));b.onclick=()=>{c.conceptos.splice(i,1);if(!c.conceptos.length)c.conceptos.push({descripcion:'',cantidad:1,precio:''});filas();cambio()};f.append(b);return f}))}
+function pinta(){document.querySelectorAll('[data-c]').forEach(e=>{const k=e.dataset.c;e.type==='checkbox'?e.checked=!!c[k]:e.value=c[k]??''});document.querySelectorAll('[data-n]').forEach(e=>e.value=B.negocio[e.dataset.n]||'');$('av').textContent='';filas();hoja();lista()}
+const manda=(x,t)=>open('https://wa.me/'+COT.telefono(x.telefono)+'?text='+encodeURIComponent(t),'_blank','noopener');
+const puede=()=>acceso||B.usados<GRATIS;
+function aviso(x,cobro){if(!puede()){$('pro').hidden=false;$('cod').focus();return}manda(x,cobro?COT.mensajeCobro(x,B.negocio.nombre):COT.mensajeSeguimiento(x,B.negocio.nombre,hoy()));if(!acceso)B.usados++;if(!cobro){x.avisos=COT.num(x.avisos)+1;x.ultimoAviso=hoy()}guarda();lista()}
+function seg(){const s=COT.seguimiento(B.lista,hoy()),z=$('segc'),n=ce('div','num'),d=(t,v)=>{const q=ce('div','',t);q.prepend(ce('b','',v));n.append(q)};d('esperan respuesta',COT.pesos(s.montoEsperando));d('por cobrar',COT.pesos(s.montoCobrar));z.replaceChildren(n);
+ const fila=(t,x,b,k)=>{const f=ce('div','toca'),q=ce('button','w',b);q.onclick=()=>aviso(x,k);f.append(ce('span','',t),q);z.append(f)};
+ s.tocaHoy.forEach(x=>fila(`${x.c.cliente} · ${COT.pesos(x.total)} · ${x.vencida?'ya venció':x.dias+' días sin respuesta'}`,x.c,'Preguntar por WhatsApp',false));s.cobrar.forEach(x=>fila(`${x.c.cliente} · debe ${COT.pesos(x.resta)}`,x.c,'Recordar el pago',true));
+ if(!s.tocaHoy.length&&!s.cobrar.length)z.append(ce('p','vac',s.esperando.length?'Hoy no toca escribirle a nadie. Te avisamos aquí a los '+COT.ESPERA+' días sin respuesta.':'Cuando mandes una cotización, aquí verás quién no ha contestado.'));
+ $('pro').hidden=!!acceso||B.usados<GRATIS;$('prot').textContent=`Ya usaste tus ${GRATIS} recordatorios gratis. Cotizar sigue siendo gratis y sin límite.`;if(acceso)z.append(ce('p','vac','Acceso activo hasta '+acceso.vence))}
+function lista(){seg();$('regs').replaceChildren(...(B.lista.length?B.lista.map(x=>{const f=ce('div','reg'),s=ce('select'),b=ce('button','','Abrir');s.setAttribute('aria-label','Estado de '+COT.folio(x.numero));['Borrador','Enviada','Aceptada','Rechazada'].forEach(o=>s.add(new Option(o,o,false,o===x.estado)));s.onchange=()=>{x.estado=s.value;if(x.estado==='Enviada'&&!x.enviada)x.enviada=hoy();guarda();lista()};const p=ce('input');p.placeholder='Ya pagó';p.inputMode='decimal';p.value=x.pagado||'';p.setAttribute('aria-label','Pagado de '+COT.folio(x.numero));p.onchange=()=>{x.pagado=p.value;guarda();lista()};const r=ce('button','','Repetir');r.onclick=()=>{c={...crea(),conceptos:x.conceptos.map(y=>({...y})),iva:x.iva,anticipo:x.anticipo,vigencia:x.vigencia,notas:x.notas};pinta();scrollTo(0,0)};b.onclick=()=>{c=x;pinta();scrollTo(0,0)};f.append(ce('b','',COT.folio(x.numero)),ce('span','',x.cliente),ce('span','',COT.pesos(COT.totales(x).total)),s,p,r,b);return f}):[ce('p','vac','Aquí aparecen tus cotizaciones. Se guardan solo en este equipo.')]))}
+document.querySelectorAll('[data-c]').forEach(e=>e.oninput=()=>{c[e.dataset.c]=e.type==='checkbox'?e.checked:e.value;cambio()});
+document.querySelectorAll('[data-n]').forEach(e=>e.oninput=()=>{B.negocio[e.dataset.n]=e.value;guarda();hoja()});
+$('logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const k=Math.min(1,400/Math.max(i.width,i.height)),v=ce('canvas');v.width=i.width*k;v.height=i.height*k;v.getContext('2d').drawImage(i,0,0,v.width,v.height);B.negocio.logo=v.toDataURL('image/png');guarda();hoja();URL.revokeObjectURL(i.src)};i.onerror=()=>$('av').textContent='Ese archivo no es una imagen.';i.src=URL.createObjectURL(f)};
+$('mas').onclick=()=>{c.conceptos.push({descripcion:'',cantidad:1,precio:''});filas();cambio()};$('nueva').onclick=()=>{c=crea();pinta()};
+const lista_ok=()=>{const e=COT.errores(c);$('av').textContent=e.join('\n');return !e.length};
+$('wa').onclick=()=>{if(lista_ok()){manda(c,COT.mensaje(c,B.negocio.nombre));if(c.estado==='Borrador'){c.estado='Enviada';c.enviada=hoy()}registra()}};$('pdf').onclick=()=>{if(lista_ok())print()};
+$('resp').onclick=()=>{const a=ce('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(B)],{type:'application/json'}));a.download='mis-cotizaciones-'+hoy()+'.json';a.click()};$('rest').onclick=()=>$('arch').click();
+$('arch').onchange=async e=>{try{const g=JSON.parse(await e.target.files[0].text());if(!Array.isArray(g.lista)||!g.negocio||!g.sig)throw 0;if(B.lista.length&&!confirm('Esto reemplaza las cotizaciones de este equipo. ¿Continuar?'))return;B=g;guarda();c=crea();pinta()}catch(x){$('av').textContent='Ese archivo no es una copia del cotizador.'}e.target.value=''};
+$('act').onclick=async()=>{const a=await ACCESO.revisa($('cod').value,hoy());if(!a){$('prot').textContent='Ese código no es válido o ya venció. Revísalo completo.';return}B.codigo=$('cod').value.trim();acceso=a;guarda();lista()};
+if(CONFIG.ventaAbierta&&(CONFIG.linkPago||CONFIG.whatsapp)){$('compra').hidden=false;$('compra').href='index.html#precio'}
+if(B.codigo)ACCESO.revisa(B.codigo,hoy()).then(a=>{acceso=a;lista()});
+pinta();if(!B.negocio.nombre)$('neg').open=true;
+if(location.hash==='#ejemplo'){B={usados:0,negocio:{nombre:'Pinturas Ejemplo',telefono:'55 0000 0000',condiciones:'El material lo elige el cliente.'},lista:[],sig:1};c={...crea(),cliente:'Ana Ejemplo',iva:true,conceptos:[{descripcion:'Pintar sala y comedor',cantidad:1,precio:4800},{descripcion:'Resanar muro',cantidad:3,precio:350}]};const at=n=>{const d=new Date(Date.parse(hoy())-n*864e5);return d.toISOString().slice(0,10)},m=(numero,cliente,n,estado,precio,pagado)=>({...crea(),numero,cliente,fecha:at(n),enviada:at(n),estado,pagado,conceptos:[{descripcion:'Trabajo de ejemplo',cantidad:1,precio}]});B.lista=[m(4,'Luis Ejemplo',5,'Enviada',12800),m(3,'Rosa Ejemplo',8,'Enviada',4300),m(2,'Taller Ejemplo',10,'Aceptada',9000,4500),m(1,'Marta Ejemplo',1,'Enviada',2200)];B.sig=5;c.numero=5;pinta();cambio()}
+</script></body></html>
